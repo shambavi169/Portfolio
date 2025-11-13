@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>V S Shambavi - Portfolio</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            background-color: #000000;
+            color: #E0DFFD; 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-image: linear-gradient(to bottom, #3b0757, #000000);
+            background-attachment: fixed; 
+            background-repeat: no-repeat;
+            line-height: 1.6;
+        }
+        .container { width: 90%; max-width: 1100px; margin: 0 auto; padding-bottom: 4rem; }
+        
+        h1 { font-size: 3rem; color: #FFFFFF; font-weight: 700; }
+        h2 { font-size: 2.5rem; color: #BF9BFF; font-weight: 700; text-align: center; margin-bottom: 3rem; }
+        h3 { font-size: 1.5rem; color: #FFFFFF; font-weight: 600; margin-bottom: 1rem; }
+        p { margin-bottom: 1rem; }
+        a { color: #F472B6; text-decoration: none; font-weight: 600; }
+        a:hover { text-decoration: underline; }
+        ul { list-style-type: disc; padding-left: 20px; }
+        li { margin-bottom: 10px; }
+
+        .main-header {
+            padding: 1.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: #FFFFFF; text-decoration: none; }
+        .nav-links { display: flex; gap: 1.5rem; }
+        .nav-links a { color: #E0DFFD; font-weight: 500; }
+        .nav-links a:hover { color: #FFFFFF; text-decoration: none; }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            background: linear-gradient(90deg, #A26BEE, #713ADF);
+            color: #FFFFFF;
+            transition: all 0.3s ease;
+        }
+        .btn:hover {
+            text-decoration: none;
+            box-shadow: 0 0 15px rgba(162, 107, 238, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            background: transparent;
+            border: 2px solid #A26BEE;
+            color: #A26BEE;
+            transition: all 0.3s ease;
+        }
+        .btn-outline:hover {
+            background: #A26BEE;
+            color: #FFFFFF;
+            text-decoration: none;
+            box-shadow: 0 0 15px rgba(162, 107, 238, 0.5);
+            transform: translateY(-2px);
+        }
+
+        section { padding-top: 6rem; }
+        
+        .hero-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            min-height: 80vh;
+        }
+        .hero-text { flex-basis: 60%; }
+        .hero-text .subtitle {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #BF9BFF;
+            margin-bottom: 0.5rem;
+        }
+        .hero-text p { font-size: 1.1rem; max-width: 600px; }
+        .hero-buttons { margin-top: 2rem; display: flex; gap: 1rem; }
+        .hero-image { flex-basis: 40%; display: flex; justify-content: center; }
+        .profile-pic {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            border: 5px solid #BF9BFF;
+            background: linear-gradient(135deg, #A26BEE, #713ADF);
+            color: #FFFFFF;
+            font-size: 6rem;
+            font-weight: 700;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 30px rgba(162, 107, 238, 0.4);
+        }
+        
+        .styled-card {
+            background-color: #1A0B2E;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 2rem;
+        }
+
+        .skill-boxes-container { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+        .skill-box {
+            background: #3b0757;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            padding: 0.5rem 1rem;
+            font-weight: 500;
+            color: #E0DFFD;
+            transition: all 0.3s ease;
+        }
+        .skill-box:hover {
+            background: #4a0e6b;
+            color: #FFFFFF;
+            transform: translateY(-2px);
+        }
+
+        .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        .project-card { transition: transform 0.3s ease; }
+        .project-card:hover { transform: translateY(-5px); }
+        .project-card a { display: inline-block; margin-top: 1rem; }
+
+        .contact-card ul { list-style-type: none; padding-left: 0; }
+        .contact-card li { font-size: 1.1rem; margin-bottom: 1rem; }
+        .contact-card li strong { color: #BF9BFF; margin-right: 8px; }
+
+        footer {
+            text-align: center;
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+        }
+        
+        @media (max-width: 900px) {
+            .hero-container {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 2rem;
+            }
+            .hero-buttons { justify-content: center; }
+            .projects-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            .profile-pic { width: 200px; height: 200px; font-size: 5rem; }
+        }
+
+        .animation-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .orb {
+            position: absolute;
+            bottom: -50px;
+            background-color: #fff;
+            border-radius: 50%;
+            opacity: 0;
+            animation: animateOrbs 15s linear infinite;
+        }
+        @keyframes animateOrbs {
+            0% { transform: translateY(0); opacity: 0; }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% { transform: translateY(-100vh); opacity: 0; }
+        }
+        .orb:nth-child(1) {
+            left: 10%; width: 15px; height: 15px;
+            background-color: #F472B6; box-shadow: 0 0 15px #F472B6;
+            animation-duration: 20s; animation-delay: 0s;
+        }
+        .orb:nth-child(2) {
+            left: 30%; width: 25px; height: 25px;
+            background-color: #BF9BFF; box-shadow: 0 0 20px #BF9BFF;
+            animation-duration: 15s; animation-delay: 3s;
+        }
+        .orb:nth-child(3) {
+            left: 50%; width: 10px; height: 10px;
+            background-color: #E0DFFD; box-shadow: 0 0 10px #E0DFFD;
+            animation-duration: 25s; animation-delay: 5s;
+        }
+        .orb:nth-child(4) {
+            left: 70%; width: 30px; height: 30px;
+            background-color: #A26BEE; box-shadow: 0 0 25px #A26BEE;
+            animation-duration: 12s; animation-delay: 1s;
+        }
+        .orb:nth-child(5) {
+            left: 90%; width: 12px; height: 12px;
+            background-color: #F472B6; box-shadow: 0 0 15px #F472B6;
+            animation-duration: 18s; animation-delay: 8s;
+        }
+    </style>
+</head>
+<body>
+    <div class="animation-container">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <header class="main-header">
+        <div class="nav-container">
+            <a href="#home" class="logo">V S Shambavi</a>
+            <nav class="nav-links">
+                <a href="#about">About</a>
+                <a href="#education">Education</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <a href="#contact" class="btn">Contact Me</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <section id="home">
+            <div class="hero-container">
+                <div class="hero-text">
+                    <span class="subtitle">WELCOME TO MY PORTFOLIO</span>
+                    <h1>V S Shambavi</h1>
+                    <p>Bachelors in Computer Applications Student. Enthusiastic learner, flexible to adapt, and equipped with creative thinking and multilingual skills.</p>
+                    <div class="hero-buttons">
+                        <a href="#projects" class="btn">View My Projects</a>
+                        <a href="https://drive.google.com/drive/folders/1SQFCssqIUlbFrbQ2yZqQslYRRBt2sttU?usp=sharing" class="btn-outline" target="_blank" rel="noopener noreferrer">Download Resume</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="profile-pic">
+                        <img src = "Profile.jpg" alt="V S" style="width: 240px; height: 240px; border-radius: 50%;">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <main>
+            <section id="about">
+                <h2>About Me</h2>
+                <div class="styled-card">
+                    <p>
+                        I consider myself a self responsible and orderly person. An Enthusiastic learner and Flexible to Adapt in new environment. Equipped with creative thinking, multilingual and understanding skills. Looking forward to work in a competitive environment and upgrade my skills and Contribute to the Organization.
+                    </p>
+                </div>
+            </section>
+
+            <!-- NEW EDUCATION SECTION -->
+            <section id="education">
+                <h2>Education</h2>
+                <div class="styled-card">
+                    <h3>Bachelors in Computer Applications (BCA)</h3>
+                    <p style="color: #BF9BFF; font-weight: 600;">St. Joseph's University, Bangalore (SJU)</p>
+                    <p style="margin-bottom: 0.5rem;"><em>(Expected Graduation: 2026)</em></p>
+                    <p>Currently pursuing my degree with a focus on software development, data structures, and web technologies.</p>
+                    
+                    <hr style="border: 0; height: 1px; background-color: rgba(255, 255, 255, 0.1); margin: 1.5rem 0;">
+
+                    <h3>Pre-University Education</h3>
+                    <p style="color: #BF9BFF; font-weight: 600;">Baldwin's Girls Pre University</p>
+                    <p style="margin-bottom: 0.5rem;"><em> 2021-2023</em></p>
+                    <p>Completed my pre-university studies, focusing on CEBA(ComputerScience,Economics,Business Studies,Accounts) </p>
+                </div>
+            </section>
+            <!-- END NEW SECTION -->
+
+            <section id="skills">
+                <h2>Skills &amp; Interests</h2>
+                <div class="styled-card">
+                    <h3>Tech Skills</h3>
+                    <div class="skill-boxes-container">
+                        <span class="skill-box">Python</span>
+                        <span class="skill-box">Java</span>
+                        <span class="skill-box">HTML5</span>
+                        <span class="skill-box">SQL</span>
+                        <span class="skill-box">MySQL</span>
+                        <span class="skill-box">MS Office</span>
+                        <span class="skill-box">CSS</span>
+                        <span class="skill-box">JavaScript</span>
+                    </div>
+                    <h3 style="margin-top: 2rem;">Soft Skills</h3>
+                    <div class="skill-boxes-container">
+                        <span class="skill-box">Teamwork</span>
+                        <span class="skill-box">Time Management</span>
+                        <span class="skill-box">Effective Communication</span>
+                        <span class="skill-box">Leadership</span>
+                        <span class="skill-box">Adaptability</span>
+                    </div>
+                </div>
+                <div class.styled-card">
+                    <h3>Extra-Curriculars &amp; Achievements</h3>
+                    <ul style="list-style-type: none; padding-left: 0;">
+                        <li>⭐ Actively Participated in NSS and AICUF during 1st and 2nd year.</li>
+                        <li>⭐ Certificate of appreciation for Initiative and Team spirit during VUC.</li>
+                        <li>⭐ Certificate of appreciation for volunteering for Art & decor and logistics for IT event (Cybernetics Association).</li>
+                        <li>⭐ Certificate of appreciation from college student counsil for volunteering under organising committee.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="projects">
+                <h2>Certifications &amp; Projects</h2>
+                <div class="projects-grid">
+                    <div class="styled-card project-card">
+                        <h3>AI Students Study Buddy</h3>
+                        <p>A project focused on building an AI-powered study assistant for students.</p>
+                        <a href="https://studentaistudybuddy.netlify.app" target="_blank" rel="noopener noreferrer">View Project &rarr;</a>
+                    </div>
+                    <div class="styled-card project-card">
+                        <h3>Internship in AI and Cloud</h3>
+                        <p>4-week internship in Artificial intelligence and cloud technologies via AICTE and Edunet Foundation in IBM.</p>
+                        <a href="https://drive.google.com/drive/folders/1-KYGd5-c4nptbDzr4wgw3uakQLcUHT-S?usp=drive_link" target="_blank" rel="noopener noreferrer">View Certificate &rarr;</a>
+                    </div>
+                </div>
+                <div class="styled-card" style="margin-top: 2rem;">
+                    <h3>Additional Certifications</h3>
+                    <ul style="list-style-type: none; padding-left: 0;">
+                        <li>✔️ Machine Learning Fundamentals (INFOSYS)</li>
+                        <li>✔️ Artificial Intelligence Fundamentals (IBM - Skillbuild)</li>
+                        <li>✔️ Deloitte Australia Data Analytics Job Simulation (FORAGE)</li>
+                        <li>✔️ E-Business (NPTEL)</li>
+                        <li>✔️ Introduction to GEN AI - Art of Possible (AWS)</li>
+                        <li>✔️ Introduction to React Framework (SJU)</li>
+                        <li>✔️ AWS Academy Cloud Foundations (AWS)</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="contact">
+                <h2>Contact Information</h2>
+                <div class="styled-card contact-card">
+                    <ul>
+                        <li><strong>Email:</strong> <a href="mailto:shambavi169@gmail.com">shambavi169@gmail.com</a></li>
+                        <li><strong>Phone:</strong> +91 6374132736</li>
+                        <li><strong>Address:</strong> Bangalore</li>
+                        <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/v-s-shambavi" target="_blank" rel="noopener noreferrer">linkedin.com/in/v-s-shambavi</a></li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+    
+        <footer>
+            <p>&copy; 2025 V S Shambavi. All rights reserved.</p>
+        </footer>
+    </div>
+</body>
+</html>
